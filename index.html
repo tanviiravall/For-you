@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>For You 🤍</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Poppins', sans-serif;
+      background: #f6f2ee;
+      color: #333;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      text-align: center;
+    }
+
+    .box {
+      max-width: 360px;
+      padding: 20px;
+      animation: fadeIn 1.5s ease;
+    }
+
+    h1 {
+      font-weight: 500;
+      margin-bottom: 20px;
+    }
+
+    p {
+      font-size: 15px;
+      line-height: 1.6;
+      margin-bottom: 20px;
+    }
+
+    button {
+      display: block;
+      width: 100%;
+      margin: 10px 0;
+      padding: 12px;
+      font-size: 14px;
+      border: none;
+      border-radius: 20px;
+      background: #e7ddd6;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    button:hover {
+      background: #d8ccc3;
+    }
+
+    .hidden {
+      display: none;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    /* Heart animation */
+    .heart {
+      position: fixed;
+      bottom: 30px;
+      left: 50%;
+      transform: translateX(-50%);
+      font-size: 22px;
+      animation: floatUp 4s ease-in-out forwards;
+      opacity: 0;
+    }
+
+    @keyframes floatUp {
+      0% {
+        transform: translate(-50%, 0);
+        opacity: 0;
+      }
+      30% {
+        opacity: 1;
+      }
+      100% {
+        transform: translate(-50%, -120px);
+        opacity: 0;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- PAGE 1 -->
+  <div class="box" id="page1">
+    <h1>Hey love…</h1>
+    <p>How are you feeling right now?</p>
+
+    <button onclick="showMessage('stressed')">😣 Stressed</button>
+    <button onclick="showMessage('tired')">😴 Tired</button>
+    <button onclick="showMessage('overwhelmed')">🫂 Overwhelmed</button>
+    <button onclick="showMessage('okay')">🙂 Okay (but not really)</button>
+  </div>
+
+  <!-- PAGE 2 -->
+  <div class="box hidden" id="page2">
+    <p id="message"></p>
+    <button onclick="showFinal()">Continue</button>
+  </div>
+
+  <!-- FINAL PAGE -->
+  <div class="box hidden" id="final">
+    <p>
+      Be patient with yourself.<br>
+      Take one deep breath.<br>
+      Then one more.
+    </p>
+
+    <p>
+      Whatever you’re going through,<br>
+      I’m right here.
+    </p>
+
+    <p>
+      I’ll stick by your side—<br>
+      no matter what.
+    </p>
+
+    <p style="margin-top:30px;">
+      <strong>I love you rasmalai 🤍<br>
+      I love youuuu tons</strong>
+    </p>
+  </div>
+
+  <div id="heart" class="heart">🤍</div>
+
+  <script>
+    function showMessage(mood) {
+      document.getElementById("page1").classList.add("hidden");
+      document.getElementById("page2").classList.remove("hidden");
+
+      const messages = {
+        stressed: "Pause for a moment. Take a deep breath. You don’t have to solve everything today.",
+        tired: "You’ve been doing your best. It’s okay to rest. You don’t need to push right now.",
+        overwhelmed: "I know it feels heavy. But you don’t have to carry it alone.",
+        okay: "Sometimes ‘okay’ is just a brave word. I see you—even when you don’t say much."
+      };
+
+      document.getElementById("message").innerText = messages[mood];
+    }
+
+    function showFinal() {
+      document.getElementById("page2").classList.add("hidden");
+      document.getElementById("final").classList.remove("hidden");
+
+      setTimeout(() => {
+        document.getElementById("heart").style.opacity = "1";
+      }, 1200);
+    }
+  </script>
+
+</body>
+</html>
